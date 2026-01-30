@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soal 2</title>
+<style>
+body{background:#050505;color:white;font-family:Arial;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.card{max-width:420px;width:100%;padding:20px;background:#0b0b0b;border-radius:16px;box-shadow:0 0 12px red,0 0 20px blue}
+input,button{width:100%;padding:12px;margin-top:10px;border:none;border-radius:10px}
+button{background:#0077ff;color:white}
+</style>
+</head>
+<body>
+<div class="card">
+<h3>Dimana? munculnya?</h3>
+<p>tragedi Pesawat jatuh 2004, diperbatasan bogor dan surabaya, 25 tewas dan 4 lagi kritis, keluarga korban hanya bisa mengirim doa di tepi pantai!</p>
+<input id="j">
+<button onclick="cek()">Jawab</button>
+<p id="r"></p>
+</div>
+
+<script>
+function cek(){
+let a=j.value.trim().toLowerCase();
+if(a==="berita"){
+r.innerText="Bukan jawaban, soal baru: sholat tapi bermaksiat, sama saja dengan mengisi ----- -----";
+}
+if(a==="ember bocor"){
+location.href="soal3.html";
+}
+}
+</script>
+</body>
+</html>

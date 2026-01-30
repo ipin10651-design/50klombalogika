@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soal 1</title>
+<style>
+body{background:#050505;color:white;font-family:Arial;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.card{max-width:420px;width:100%;padding:20px;background:#0b0b0b;border-radius:16px;box-shadow:0 0 12px red,0 0 20px blue}
+input,button{width:100%;padding:12px;margin-top:10px;border:none;border-radius:10px}
+button{background:#ff0033;color:white}
+</style>
+</head>
+<body>
+<div class="card">
+<h3>Apa warna baju ku?</h3>
+<p>Carilah password nya se creative mungkin</p>
+<input id="j">
+<button onclick="cek()">Jawab</button>
+<p id="r"></p>
+</div>
+
+<script>
+function cek(){
+let a=j.value.trim().toLowerCase();
+if(a==="netral"){
+r.innerText="Itu bukan password, petunjuk baru: tidak berat tapi tak bisa diangkat, tak tajam tapi bisa menyakiti";
+}
+if(a==="perkataan"){
+location.href="soal2.html";
+}
+}
+</script>
+</body>
+</html>

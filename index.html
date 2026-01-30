@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Lomba</title>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+min-height:100vh;
+background:#050505;
+color:#fff;
+font-family:Arial,Helvetica,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.card{
+width:100%;
+max-width:420px;
+padding:20px;
+border-radius:14px;
+background:#0b0b0b;
+box-shadow:
+0 0 12px rgba(255,0,0,.4),
+0 0 20px rgba(0,150,255,.3);
+}
+h2,h3{text-align:center;margin-bottom:10px}
+input,button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:8px;
+border:none;
+outline:none;
+font-size:14px;
+}
+input{background:#111;color:#fff}
+button{
+background:linear-gradient(135deg,#ff0033,#0077ff);
+color:#fff;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{opacity:.9}
+hr{margin:15px 0;border:1px solid #222}
+#pemenang{text-align:center;margin:10px 0;color:#0ff}
+input,textarea{user-select:text!important}
+*{user-select:none}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h3>Pemenang</h3>
+<div id="pemenang">Belum ada</div>
+<div id"durasi">waktu: 4d414h p0k0kny4</div>
+
+<button onclick="mulai()">Mulai</button>
+</div>
+
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyBxf3R9iFhtd-rfBHZopWk6DMDCVJoJf1M",
+databaseURL:"https://quizfree50k-default-rtdb.firebaseio.com"
+});
+const db=firebase.database();
+
+function kirim(){
+let n=nama.value.trim();
+let t=telp.value.trim();
+let u=+umur.value;
+let e=email.value.trim();
+let tu=tujuan.value.trim();
+let h=hadiah.value.trim();
+
+if(n.length<1||n.length>3)return alert("Nama 1–3 huruf");
+if(!/^\d{12,14}$/.test(t))return alert("Telp 12–14 angka");
+if(u<12||u>25)return alert("Umur 12–25");
+if(!e.endsWith("@gmail.com"))return alert("Email harus Gmail");
+if(tu.split(" ").length<2)return alert("Tujuan min 2 kata");
+if(h.split(" ").length<2)return alert("Hadiah min 2 kata");
+
+let id=Date.now();
+localStorage.setItem("id",id);
+db.ref("peserta/"+id).set({n,t,u,e,tu,h,start:Date.now()});
+alert("Data terkirim");
+}
+
+function mulai(){
+if(!localStorage.getItem("id"))return alert("Isi form dulu");
+location.href="soal1.html";
+}
+
+db.ref("pemenang").on("value",s=>{
+if(s.val())pemenang.innerText=
+s.val().nama+" • "+s.val().waktu+" detik";
+});
+</script>
+
+<script>
+document.addEventListener("copy",e=>e.preventDefault());
+document.addEventListener("paste",e=>e.preventDefault());
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{
+if((e.ctrlKey&&["c","v","x","u","a"].includes(e.key.toLowerCase()))||e.key==="F12"){
+e.preventDefault();
+}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soal 3</title>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<style>
+body{background:#050505;color:white;font-family:Arial;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.card{max-width:420px;width:100%;padding:20px;background:#0b0b0b;border-radius:16px;box-shadow:0 0 12px red,0 0 20px blue}
+input,button{width:100%;padding:12px;margin-top:10px;border:none;border-radius:10px}
+button{background:#a000ff;color:white}
+a{color:#0ff}
+</style>
+</head>
+<body>
+<div class="card">
+<h3>Apa yang dia cari?</h3>
+<p>Udin melamar, hajatan, peperangan, rumah sakit</p>
+
+<a href="https://www.mediafire.com/file/uuv9mk4ji9ofwwg/mediafire+soal3.zip/file" target="_blank">
+Download Petunjuk
+</a>
+
+<input id="j">
+<button onclick="cek()">Jawab</button>
+<p id="r"></p>
+</div>
+
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyBxf3R9iFhtd-rfBHZopWk6DMDCVJoJf1M",
+databaseURL:"https://quizfree50k-default-rtdb.firebaseio.com"
+});
+const db=firebase.database();
+
+function cek(){
+let a=j.value.trim().toLowerCase();
+if(a==="masalah"){
+r.innerText="Itu bukan jawaban, cuma tambahan doang, petunjuk dan jawaban ada di dalam file mediafire itu!";
+}
+if(a==="gravitasi"){
+let id=localStorage.getItem("id");
+db.ref("peserta/"+id).once("value",s=>{
+let waktu=Math.floor((Date.now()-s.val().start)/1000);
+db.ref("pemenang").set({nama:s.val().nama,waktu});
+alert("MENANG! Screenshot & kirim ke 083175915583");
+});
+}
+}
+</script>
+</body>
+</html>
